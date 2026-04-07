@@ -157,28 +157,6 @@ Saved interview report includes:
 
 ---
 
-## Common Issues & Fixes
-
-### 1) Frontend request goes to `localhost:5173` and returns 404
-Use `axios.create({ baseURL: "http://localhost:3000" })` (not `origin`).
-
-### 2) Report not loading on refresh by ID
-Backend query must use `_id`, not `id`:
-- Correct: `findOne({ _id: interviewId, user: req.user.id })`
-
-### 3) `Cast to ObjectId failed for value "[object Object]"`
-Make sure route params are passed as strings, not objects:
-- `const { interviewId } = useParams()`
-- call API with `generateResumePDF(interviewId)`
-
-### 4) Puppeteer `spawn EFTYPE` on Windows
-Use installed Chrome/Edge by setting:
-- `PUPPETEER_EXECUTABLE_PATH`
-or install browser binary:
-- `npx puppeteer browsers install chrome`
-
----
-
 ## Security Notes
 
 - Auth uses cookie token + blacklist check in middleware.
